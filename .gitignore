@@ -52,3 +52,19 @@ prompt
 server.log
 # Skills directory
 /skills/
+
+# IDE
+.idea/
+
+# Database files (sensitive)
+db/
+*.db
+*.db-shm
+*.db-wal
+
+# Screenshots
+Screenshot*.jpg
+Screenshot*.png
+
+# Package lock files (using bun)
+package-lock.json

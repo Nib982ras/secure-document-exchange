@@ -42,7 +42,10 @@ export function verifyPassword(password: string, stored: string): boolean {
   if (!salt || !hash) return false;
   const test = crypto.scryptSync(password, salt, 64).toString("hex");
   // constant-time comparison
-  return crypto.timingSafeEqual(Buffer.from(hash, "hex"), Buffer.from(test, "hex"));
+  const hashBuf = Buffer.from(hash, "hex");
+  const testBuf = Buffer.from(test, "hex");
+  if (hashBuf.length !== testBuf.length) return false;
+  return crypto.timingSafeEqual(hashBuf, testBuf);
 }
 
 // ---------- Session token (HMAC-signed, JWT-like) ----------
